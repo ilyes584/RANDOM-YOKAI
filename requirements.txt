@@ -1,0 +1,3 @@
+# Aucune dépendance externe nécessaire pour lancer l'interface (Tkinter est inclus avec Python).
+# Pour générer un .exe :
+pyinstaller>=6.0
