@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.spec
+build/
+dist/
+venv/
+.venv/
+.env
+
+# Fichiers de jeu et sauvegardes personnelles
+*.3ds
+*.cia
+*.3dsx
+*.sav
+*.bin
