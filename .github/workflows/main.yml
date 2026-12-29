@@ -1,0 +1,39 @@
+
+name: Build RANDOM-YOKAI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dependances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Construire le EXE
+        run: |
+          python -m PyInstaller --onefile --windowed --name RANDOM-YOKAI main.py
+
+      - name: Publier le EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: RANDOM-YOKAI-Windows
+          path: dist/RANDOM-YOKAI.exe
